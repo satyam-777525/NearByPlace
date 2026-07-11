@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
+const fs = require('fs');
 require('dotenv').config();
 
 const connectDB = require('./config/db');
@@ -42,6 +43,21 @@ app.use('/api/search', searchRoutes);
 app.get('/', (req, res) => {
   res.json({ message: 'Welcome to NearByPrice API!' });
 });
+
+const clientBuildPath = path.join(__dirname, '../client/dist');
+const clientIndexPath = path.join(clientBuildPath, 'index.html');
+
+if (fs.existsSync(clientIndexPath)) {
+  app.use(express.static(clientBuildPath));
+
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) {
+      return next();
+    }
+
+    res.sendFile(clientIndexPath);
+  });
+}
 
 // Error handling middleware
 app.use((err, req, res, next) => {

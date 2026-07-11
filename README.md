@@ -1,46 +1,40 @@
 # NearByPrice - Find Nearby Shops. Compare Prices. Save Money.
+### Deployment
 
-NearByPrice is a MERN Stack web application designed to help users locate nearby stores selling their searched products at the lowest prices. It solves local inventory search problems by comparison rather than e-commerce transactions.
+The easiest Render setup is a single Node.js web service that serves both the API and the built React app.
 
----
+### Render web service settings
 
-## Roles & Features
+- Root Directory: leave blank, or set it to the repo root if you are using a monorepo build.
+- Build Command: `npm install --prefix server && npm install --prefix client && npm run build --prefix client`
+- Start Command: `npm start --prefix server`
 
-### 👤 Customer
-- **Register / Log In**: Secure JWT authentication.
-- **Search Catalog**: Input keyword search matching products dynamically.
-- **Price Comparisons**: Compare prices listed by different sellers sorted by cheapest, nearest (geospatial), or ratings.
-- **Interactive Map**: View shop location pins using Leaflet map coordinates.
-- **Reviews**: Leave ratings and reviews for shops, instantly updating their average score.
-- **Wishlist**: Save search results for scanning price drops.
+### Environment variables
 
-### 🏪 Shopkeeper
-- **Store Profile**: Manage address, operating hours, phone, and upload logo/banner pictures.
-- **GPS Coordinates**: Detect store GPS location coordinates via browser geolocation.
-- **Inventory Control**: Add catalog products to inventory, set custom prices, and edit stock levels.
-- **Discounts & Deals**: Create promotional coupons (percentage or flat discounts) for customers.
+Set these on the Render web service:
 
-### 👨💼 Admin
-- **Verify Shops**: Approve pending store registration requests.
-- **Manage Categories**: Create and delete category tags.
-- **Global Catalog**: Add product items to the global lookup database.
-
----
-
-## Folder Architecture
-
+```ini
+MONGODB_URI=your-mongodb-atlas-connection-string
+JWT_SECRET=your-production-secret
+CLOUDINARY_CLOUD_NAME=your-cloud-name
+CLOUDINARY_API_KEY=your-api-key
+CLOUDINARY_API_SECRET=your-api-secret
 ```
-NearByPlace/
-├── server/              # Node.js + Express API
-│   ├── config/          # DB connection configurations
-│   ├── controllers/     # Mongoose CRUD request logic
-│   ├── middleware/      # Auth, role-validation, upload fallback middlewares
-│   ├── models/          # Schemas (User, Shop, Category, Product, etc.)
-│   ├── routes/          # REST Endpoint map routes
-│   ├── uploads/         # Local file upload directory
-│   ├── seed.js          # DB seeder script
-│   └── server.js        # Server orchestrator
-├── client/              # React + Vite + Tailwind Client
+
+### Client API configuration
+
+The frontend now defaults to `/api`, so it works when served from the same Render domain. If you deploy the client separately, you can still set:
+
+```ini
+VITE_API_BASE_URL=https://your-backend-service.onrender.com/api
+```
+
+### Deploy order
+
+1. Create the MongoDB Atlas database and update `MONGODB_URI`.
+2. Deploy the Render web service with the build and start commands above.
+3. Confirm `GET /` returns the API welcome message and the frontend loads from the same domain.
+4. If you want to keep uploads local instead of Cloudinary, make sure the host supports persistent storage.
 │   ├── public/
 │   ├── src/
 │   │   ├── api/         # Axios api service config
@@ -97,3 +91,64 @@ You can log in and test different user dashboards using these seeded credentials
 | **Shopkeeper 1** | `ramesh@gmail.com` | `password123` | Ramesh Kumar (Fresh Mart Store) |
 | **Shopkeeper 2** | `sanjay@gmail.com` | `password123` | Sanjay Gupta (Grocery Hub) |
 | **Admin** | `admin@gmail.com` | `adminpassword` | System Admin (Verify shops, manage categories) |
+
+---
+
+## Deployment
+
+This project is set up as a split MERN app:
+
+- Deploy the **server** as a Node.js service.
+- Deploy the **client** as a static Vite app.
+- Use **MongoDB Atlas** for the database.
+- Use **Cloudinary** for image uploads if you want persistent hosted media.
+
+### Server environment variables
+
+Set these in your backend hosting service:
+
+```ini
+PORT=5005
+MONGODB_URI=your-mongodb-atlas-connection-string
+JWT_SECRET=your-production-secret
+CLOUDINARY_CLOUD_NAME=your-cloud-name
+CLOUDINARY_API_KEY=your-api-key
+CLOUDINARY_API_SECRET=your-api-secret
+```
+
+### Client environment variables
+
+Set this in your frontend hosting service:
+
+```ini
+VITE_API_BASE_URL=https://your-backend-service.onrender.com/api
+```
+
+### Deploy order
+
+1. Create the MongoDB Atlas database and update `MONGODB_URI`.
+2. Deploy the server first and confirm `GET /` returns the API welcome message.
+3. Deploy the client and point `VITE_API_BASE_URL` to the live server URL.
+4. If you use local uploads, make sure the server host supports persistent storage or switch to Cloudinary.
+
+### Frontend on Netlify
+
+If you want to deploy only the frontend on Netlify and keep the API on Render or another host:
+
+1. In Netlify, set the base directory to `client`.
+2. Set the build command to `npm run build`.
+3. Set the publish directory to `dist`.
+4. Add this environment variable in Netlify:
+
+```ini
+VITE_API_BASE_URL=https://your-backend-service.onrender.com/api
+```
+
+5. Keep the `client/public/_redirects` file so React Router routes like `/search` and `/shop/:id` load correctly on refresh.
+6. Make sure the backend CORS settings allow your Netlify domain.
+
+### Notes
+
+- The frontend should be built with `npm run build` inside `client/`.
+- The backend starts with `npm run start` or `npm run dev` inside `server/`.
+- If you want the app served from a single domain, I can also wire the Express server to serve the built client bundle.
