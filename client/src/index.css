@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 font-sans antialiased dark:bg-slate-950 dark:text-slate-100;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  * {
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    @apply bg-primary-100 text-primary-900 dark:bg-primary-900 dark:text-white;
+  }
+}
+
+/* ============================================================
+   GLASSMORPHISM
+   ============================================================ */
+.glass {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.dark .glass {
+  background: rgba(15, 23, 42, 0.80);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ============================================================
+   CUSTOM SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { @apply bg-slate-200 rounded-full dark:bg-slate-800; }
+::-webkit-scrollbar-thumb:hover { @apply bg-primary-300 dark:bg-primary-700; }
+
+/* ============================================================
+   LEAFLET MAP POPUPS
+   ============================================================ */
+.custom-popup .leaflet-popup-content-wrapper {
+  @apply bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 p-0 overflow-hidden;
+}
+.custom-popup .leaflet-popup-content { margin: 0 !important; width: 260px !important; }
+.custom-popup .leaflet-popup-tip { @apply bg-white dark:bg-slate-900; }
+
+/* ============================================================
+   KEYFRAME ANIMATIONS
+   ============================================================ */
+
+/* Float up & down */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+
+/* Slow float + subtle rotation */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+  33%       { transform: translateY(-8px) rotate(0.4deg) scale(1.01); }
+  66%       { transform: translateY(-4px) rotate(-0.3deg) scale(1.005); }
+}
+
+/* Gentle breathing glow */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.12; transform: scale(1); }
+  50%       { opacity: 0.28; transform: scale(1.07); }
+}
+
+/* Page enter */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Slide in from left */
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Slide in from right */
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Scale pop */
+@keyframes popIn {
+  0%   { opacity: 0; transform: scale(0.88); }
+  70%  { transform: scale(1.03); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Shimmer loading skeleton */
+@keyframes shimmer {
+  0%   { background-position: -700px 0; }
+  100% { background-position: 700px 0; }
+}
+
+/* Badge bounce */
+@keyframes badgeBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  40%       { transform: translateY(-4px) scale(1.06); }
+  70%       { transform: translateY(-2px) scale(1.03); }
+}
+
+/* Spin slow */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Hero text sweep gradient */
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ============================================================
+   ANIMATION UTILITY CLASSES
+   ============================================================ */
+.animate-float          { animation: float 4s ease-in-out infinite; }
+.animate-float-slow     { animation: float-slow 7s ease-in-out infinite; }
+.animate-pulse-slow     { animation: pulse-slow 8s ease-in-out infinite; }
+.animate-fade-in-up     { animation: fadeInUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-slide-in-left  { animation: slideInLeft 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-slide-in-right { animation: slideInRight 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-pop-in         { animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.animate-badge-bounce   { animation: badgeBounce 2.5s ease-in-out infinite; }
+.animate-spin-slow      { animation: spin-slow 10s linear infinite; }
+
+/* Staggered children delays */
+.stagger-1 { animation-delay: 0.08s; }
+.stagger-2 { animation-delay: 0.16s; }
+.stagger-3 { animation-delay: 0.24s; }
+.stagger-4 { animation-delay: 0.32s; }
+.stagger-5 { animation-delay: 0.40s; }
+
+/* ============================================================
+   GRADIENT TEXT
+   ============================================================ */
+.gradient-text {
+  background: linear-gradient(135deg, #10b981, #06b6d4, #3b82f6);
+  background-size: 200% 200%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 4s ease infinite;
+}
+
+/* ============================================================
+   CARD GLOW EFFECTS
+   ============================================================ */
+.card-glow {
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.card-glow:hover {
+  box-shadow: 0 0 0 1px rgba(16,185,129,0.18), 0 8px 30px rgba(16,185,129,0.12), 0 24px 60px rgba(0,0,0,0.08);
+  transform: translateY(-3px);
+}
+
+/* ============================================================
+   SHIMMER SKELETON
+   ============================================================ */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 700px 100%;
+  animation: shimmer 1.4s infinite linear;
+  @apply rounded-xl;
+}
+.dark .skeleton {
+  background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+  background-size: 700px 100%;
+}
+
+/* ============================================================
+   BUTTON EFFECTS
+   ============================================================ */
+.btn-primary {
+  @apply relative overflow-hidden bg-primary-500 text-white font-bold rounded-2xl px-6 py-3 transition-all duration-200;
+  box-shadow: 0 4px 15px rgba(16,185,129,0.35);
+}
+.btn-primary::after {
+  content: '';
+  @apply absolute inset-0 opacity-0 transition-opacity duration-200;
+  background: rgba(255,255,255,0.15);
+}
+.btn-primary:hover::after { opacity: 1; }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 25px rgba(16,185,129,0.45); }
+.btn-primary:active { transform: translateY(0); }
+
+/* ============================================================
+   HOVER CARD EFFECT (generic)
+   ============================================================ */
+.hover-card-effect {
+  @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+}
